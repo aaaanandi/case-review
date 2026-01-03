@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Case Review</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+  <!-- SCREEN 1 -->
+  <div id="screen1" class="screen">
+    <h1>Case Review</h1>
+    <p>This is the beginning.</p>
+    <button onclick="startCase()">Begin Investigation</button>
+  </div>
+
+  <!-- SCREEN 2 -->
+  <div id="screen2" class="screen hidden">
+    <h1>Welcome.</h1>
+    <p>I’m sure you’re feeling a little confused.</p>
+
+    <button onclick="nextFromFeel()">Continue</button>
+  </div>
+
+  <!-- SCREEN 3 -->
+  <div id="screen3" class="screen hidden">
+    <h1>The Case</h1>
+    <p>There has been a crime. We need your help.</p>
+
+    <button onclick="nextScreen(3)">Okay, I’m in</button>
+  </div>
+
+  <!-- SCREEN 4 -->
+<div id="screen4" class="screen hidden">
+  <h1>Verification</h1>
+
+  <div id="quizBox" class="quiz-box red-theme">
+    <p id="questionText"><strong>Where was our first kiss?</strong></p>
+
+    <button onclick="wrongAnswer()">At the complex</button>
+    <button onclick="wrongAnswer()">At Skybar</button>
+    <button onclick="correctAnswer()">Near the mortuary</button>
+
+    <p id="quizFeedback"></p>
+  </div>
+</div>
+
+
+
+  <!-- SCREEN 5 -->
+  <div id="screen5" class="screen hidden">
+  <h1>Verification</h1>
+
+  <div class="quiz-box red-theme">
+    <p><strong>What did we first meet?</strong></p>
+
+    <button onclick="wrongAnswer2()">PGI Hostel Canteen</button>
+    <button onclick="correctAnswer2()">Skybar</button>
+    <button onclick="wrongAnswer2()">McD</button>
+
+    <p id="quizFeedback2"></p>
+  </div>
+</div>
+
+
+  <!-- SCREEN 6 -->
+  <div id="screen6" class="screen hidden">
+  <h1>Verification</h1>
+
+  <div class="quiz-box red-theme">
+    <p><strong>What do we say when one of us does something embarrassing?</strong></p>
+
+    <button onclick="correctAnswer3()">I still love you</button>
+    <button onclick="wrongAnswer3()">I'll disown you</button>
+    <button onclick="wrongAnswer3()">Why are you like this</button>
+
+    <p id="quizFeedback3"></p>
+  </div>
+</div>
+
+
+ <div id="screen7" class="screen hidden">
+  <h1>Verification Complete</h1>
+
+  <p>
+    All responses have been verified.<br>
+    Access has been granted.
+  </p>
+
+  <button onclick="goToStory()">Proceed</button>
+
+
+</div>
+
+
+<div id="screen8" class="screen hidden story-screen">
+
+  <div class="story-container">
+
+    <div class="story-box">
+      <p id="storyText"></p>
+    </div>
+
+    <img src="girl.png" class="story-girl" alt="Narrator">
+
+  </div>
+
+  <button onclick="nextStory()">Continue</button>
+
+</div>
+
+<div id="screen9" class="screen hidden">
+
+  <h1>Crime Scene</h1>
+
+  <p class="case-brief">
+    The following location has been secured.<br>
+    A routine inspection revealed multiple personal items scattered across the room.<br><br>
+
+    Investigators believe these objects are connected.<br>
+    Emotionally. Unfortunately.
+  </p>
+
+
+  <button onclick="enterCrimeScene()">Enter Crime Scene</button>
+
+
+</div>
+
+<div id="screen10" class="screen hidden">
+
+  <h1>Crime Scene</h1>
+
+<p id="timer" style="color:#c9a36a; font-size:1rem; margin-bottom:10px;">
+  Time Remaining: 10:00
+</p>
+
+
+<div class="crime-layout">
+
+  <!-- LEFT: ROOM -->
+  <div class="room-container">
+
+    <img src="hostel-room.png"
+     alt="Hostel Room"
+     class="room-image"
+     onclick="handleRoomClick(event)">
+
+<div class="hotspot correct"
+     style="top: 10%; left: 22%;"
+     onclick="findItem('heart', this)">
+</div>
+
+
+<div class="hotspot correct"
+     style="top: 55%; left: 39%;"
+     onclick="findItem('kitkat', this)">
+</div>
+
+<div class="hotspot correct"
+     style="top: 22%; left: 61%;"
+     onclick="findItem('beer', this)">
+</div>
+
+
+<div class="hotspot correct"
+     style="top: 27%; left: 10%;"
+     onclick="findItem('jhumka', this)">
+</div>
+
+
+<div class="hotspot correct"
+     style="top: 10%; left: 31%;"
+     onclick="findItem('canvas', this)">
+</div>
+
+<div class="hotspot correct"
+   style="top: 55%; left: 75%;"
+     onclick="findItem('kiss', this)">
+</div>
+
+
+<div class="hotspot correct"
+     style="top: 58%; left: 17%;"
+     onclick="findItem('monkey', this)">
+</div>
+
+<div class="hotspot correct"
+     style="top: 82%; left: 55%;"
+     onclick="findItem('pendant', this)">
+</div>
+
+
+<div class="hotspot correct"
+     style="top: 87%; left: 78%;"
+     onclick="findItem('condom', this)">
+</div>
+
+
+
+  </div>
+
+  <!-- RIGHT: EVIDENCE LIST -->
+  <div class="evidence-panel">
+    <p><strong>Evidence to locate:</strong></p>
+    <ul>
+      <li id="item-heart">Heart</li>
+      <li id="item-beer">Beer bottle</li>
+      <li id="item-kitkat">KitKat</li>
+      <li id="item-jhumka">Jhumka</li>
+      <li id="item-canvas">Canvas with orange gladiolus</li>
+      <li id="item-kiss">Kiss</li>
+      <li id="item-monkey">Teddy monkey</li>
+      <li id="item-pendant">Flower pendant</li>
+      <li id="item-condom">Condom</li>
+    </ul>
+  </div>
+
+
+
+</div>
+<p id="evidenceMessage" class="evidence-message"></p>
+
+<button id="proceedBtn"
+        onclick="proceedToClosure()">
+  Proceed
+</button>
+
+</div>
+
+<div id="screen11" class="screen hidden">
+
+  <h1>Case Closure</h1>
+
+  <p class="case-brief">
+    Upon review of all recovered evidence,
+    the investigation finds no indication of abandonment,
+    disinterest, or emotional negligence.
+  </p>
+
+  <p class="case-brief">
+    All items submitted suggest continued intent,
+    sustained effort, and unreasonable levels of attachment
+    across geographic boundaries.
+  </p>
+
+  <p class="case-brief">
+    Accordingly, this case is formally closed.
+  </p>
+
+  <p class="case-brief" style="margin-top:20px;">
+  <strong>Verdict:</strong><br>
+  Findings indicate continued choice.<br>
+  Distance noted. Commitment upheld.<br>
+  Case dismissed.
+</p>
+
+<button onclick="acknowledgeCase()">Acknowledged</button>
+
+</div>
+
+
+<div id="screen12" class="screen hidden">
+  <div class="love-box">
+    <h1>I love you so much, my baby.</h1>
+  </div>
+</div>
+
+
+
+  <!-- AUDIO -->
+  <audio id="bgSound" loop>
+    <source src="noise.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="clickSound">
+    <source src="click-sound.mp3" type="audio/mpeg">
+  </audio>
+
+<audio id="typingSound">
+  <source src="typing.mp3" type="audio/mpeg">
+</audio>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
+

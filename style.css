@@ -1,0 +1,253 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background-color: #000000;
+  color: #f2f2f2;
+  font-family: 'Special Elite', monospace;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+position: relative;
+
+}
+
+.screen {
+  text-align: center;
+  max-width: 600px;
+  animation: fadeIn 1.5s ease forwards;
+position: absolute;
+
+}
+
+
+.hidden {
+  display: none !important;
+}
+
+
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+color: #7b0000;
+
+}
+
+p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  opacity: 0.85;
+}
+
+button {
+  background: transparent;
+  color: #7b0000;
+  border: 1px solid #7b0000;
+  padding: 12px 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #7b0000;
+  color: #000000;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.quiz-box {
+  background-color: #f2f2f2;
+  padding: 30px;
+  border-radius: 8px;
+  margin-top: 20px;
+  animation: fadeIn 1s ease forwards;
+}
+
+.quiz-box p {
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+}
+
+.quiz-box button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+}
+
+/* THEMES */
+.red-theme {
+  color: #7b0000;
+}
+
+/* STORY MODE */
+
+.story-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #e6e0d8; 
+}
+
+.story-container {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.story-box {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 30px;
+  border-left: 4px solid #c9a36a;
+  max-width: 500px;
+  font-family: 'Georgia', serif;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  min-width: 400px;
+  min-height: 220px;
+white-space: pre-line;
+color: #f2f2f2;
+
+}
+
+.story-girl {
+  width: 180px;
+  opacity: 0.85;
+}
+
+.case-brief {
+  margin-top: 20px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #e6e0d8;
+}
+
+.evidence-list {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.evidence-list ul {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+.evidence-list li {
+  margin-bottom: 6px;
+}
+
+.room-container {
+  position: relative;
+  margin: 20px auto;
+  width: fit-content;
+}
+
+
+.room-image {
+  width: 90vw;
+  max-width: 900px;
+  border: 2px solid #7b0000;
+  border-radius: 6px;
+}
+
+.hotspot {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+}
+
+
+.evidence-message {
+  margin-top: 15px;
+  font-size: 0.95rem;
+  color: #f2f2f2;
+  min-height: 20px;
+  position: relative;
+  z-index: 10;
+}
+
+
+/* Allow full width ONLY for crime scene room */
+#screen10 {
+  max-width: none;
+}
+.hotspot.correct.found {
+  box-shadow: 0 0 15px 4px rgba(201, 163, 106, 0.8);
+  border-radius: 50%;
+}
+
+/* Crime scene layout */
+.crime-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  margin-top: 20px;
+}
+
+/* Evidence panel */
+.evidence-panel {
+  min-width: 220px;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.evidence-panel ul {
+  margin-top: 10px;
+  padding-left: 18px;
+}
+
+.evidence-panel li {
+  margin-bottom: 8px;
+}
+#screen11 {
+  max-width: 600px;
+  padding: 20px;
+}
+/* FINAL LOVE SCREEN */
+
+#screen12 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.love-box {
+  background: rgba(255, 215, 225, 0.12); /* soft blush */
+  padding: 45px 55px;
+  border-radius: 22px;
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+
+  animation: fadeInSlow 2.5s ease forwards;
+}
+
+#screen12 h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-style: italic;
+  font-weight: 400;
+
+  color: #fff4f7; /* warm white with pink undertone */
+  letter-spacing: 1px;
+  line-height: 1.45;
+  text-align: center;
+}
+
